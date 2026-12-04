@@ -5,7 +5,7 @@ modalities:
   group: false
 data:
   precomputed:
-    out_dir: /home/rui/data/timeseries/aligned_leaves
+    out_dir: <LOCAL_DATA_ROOT>/aligned_leaves
     manifest: null
     prefer_manifest_all: true
     allow_discovery_fallback: true
@@ -126,7 +126,7 @@ probe:
   eval_max_batches: 0
   supervised: false
 training:
-  output_dir: /home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP11_no_crope_no_group
+  output_dir: <SUPPLEMENT_ROOT>/runs/EXP11_no_crope_no_group
   seed: 1234
   max_steps: 10000
   log_every: 10

@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "config": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap/config_used.yaml",
+    "checkpoint": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap/ckpt_final.pt",
+    "checkpoint_sha256": "ef748e4bb23b601a2486d600d225ca55562f4d4810cd3f2d565d9b6bed61ad36",
+    "parameters": 11140992,
+    "model": "exp21_cached",
+    "batch_size": 1,
+    "source_count": 7956,
+    "length": 1000,
+    "precision": "FP32",
+    "bands": [
+      "g",
+      "r"
+    ],
+    "GPU": "Tesla V100-SXM2-32GB",
+    "gpu_index": "0",
+    "protocol": "Cached raw, GLS and phase-folded views in host RAM; CPU collation, H2D, six encoder passes, concatenation and D2H included",
+    "excluded": "Disk reads, model startup, GLS/view construction, warmup, output-file writing",
+    "memory": "Peak PyTorch allocated bytes, including model; excludes CUDA context/reserved allocator memory"
+  },
+  "cpu_prepare_ms": {
+    "mean": 0.21368124482000425,
+    "median": 0.20472193136811256,
+    "p95": 0.2499754773452878,
+    "p99": 0.29843891970813263,
+    "max": 1.1148611083626747,
+    "std": 0.026275146258866056
+  },
+  "h2d_ms": {
+    "mean": 0.27100063154315635,
+    "median": 0.2657806035131216,
+    "p95": 0.30276121105998755,
+    "p99": 0.32860687933862204,
+    "max": 0.7133353501558304,
+    "std": 0.019441427207527544
+  },
+  "encoder_ms": {
+    "mean": 26.207248484570666,
+    "median": 24.971222272142768,
+    "p95": 34.30405328981578,
+    "p99": 42.07872664555905,
+    "max": 63.51170456036925,
+    "std": 3.7788770567942005
+  },
+  "total_ms": {
+    "mean": 26.800854556152927,
+    "median": 25.571222649887204,
+    "p95": 34.91855366155505,
+    "p99": 42.668871954083414,
+    "max": 64.75674035027623,
+    "std": 3.791002447960873
+  },
+  "peak_allocated_mib": {
+    "mean": 85.3838350306569,
+    "median": 85.38427734375,
+    "p95": 85.384765625,
+    "p99": 85.38525390625,
+    "max": 85.38720703125,
+    "std": 0.03140796630267742
+  },
+  "peak_reserved_mib": {
+    "mean": 108.0,
+    "median": 108.0,
+    "p95": 108.0,
+    "p99": 108.0,
+    "max": 108.0,
+    "std": 0.0
+  },
+  "serial_items_per_s": 37.3122430818319
+}

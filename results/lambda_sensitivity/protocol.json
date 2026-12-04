@@ -1,0 +1,97 @@
+{
+  "created_utc": "2026-10-24T16:33:35.774021+00:00",
+  "lambdas": [
+    0.01,
+    0.02,
+    0.04
+  ],
+  "reference_lambda": 0.02,
+  "selection_history": "Author confirmed: lambda=0.02 was chosen using LeJEPA precedent and comparable weighted loss scales; it was not tuned on the validation set and was fixed for the paper experiments.",
+  "design": "Post-hoc local sensitivity analysis; no new lambda selection based on validation or test performance",
+  "pretraining": {
+    "seed": 1234,
+    "steps": 10000,
+    "gpus": 8,
+    "per_gpu_batch": 128,
+    "global_batch": 1024,
+    "from_scratch": true,
+    "changed_fields": [
+      "loss.lejepa.lamb",
+      "training.output_dir"
+    ]
+  },
+  "evaluation": {
+    "classifiers": [
+      "Logistic",
+      "k-NN",
+      "Random Forest",
+      "MLP"
+    ],
+    "fixed_head_hyperparameters": true,
+    "stochastic_head_seeds": [
+      42,
+      100,
+      200,
+      300,
+      400
+    ],
+    "deterministic_head_seeds": [
+      42
+    ],
+    "mlp_checkpoint_selection": "minimum validation loss, fixed head hyperparameters",
+    "logistic_knn_rf_fit": "train plus validation, matching existing benchmark",
+    "fewshot_counts": [
+      1,
+      5,
+      20,
+      100
+    ],
+    "fewshot_repetitions": [
+      2000,
+      400,
+      100,
+      20
+    ],
+    "limitations": "One pretraining seed per lambda; head-seed variability is not pretraining uncertainty"
+  },
+  "mlp": {
+    "batch_size": 64,
+    "lr": 0.0001,
+    "dropout": 0.1
+  },
+  "rf": {
+    "max_depth": null,
+    "min_samples_split": 10,
+    "n_estimators": 100
+  },
+  "configs": {
+    "0.01": {
+      "config": "/home/rui/code/algorithm_base/timeseries/clip_experiments/results/lambda_sensitivity/lambda_0p01/config.yaml",
+      "run": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lambda_0p01_mean_pooling_no_group_no_starembed_overlap",
+      "features": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lambda_0p01_mean_pooling_no_group_no_starembed_overlap_starembed_features"
+    },
+    "0.04": {
+      "config": "/home/rui/code/algorithm_base/timeseries/clip_experiments/results/lambda_sensitivity/lambda_0p04/config.yaml",
+      "run": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lambda_0p04_mean_pooling_no_group_no_starembed_overlap",
+      "features": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lambda_0p04_mean_pooling_no_group_no_starembed_overlap_starembed_features"
+    }
+  },
+  "baseline_config_sha256": "4113e85b83b49a87df6c67a834e9ecf15844bfa5b72e8b305ed05a0bcbbe2eb2",
+  "baseline_checkpoint_sha256": "ef748e4bb23b601a2486d600d225ca55562f4d4810cd3f2d565d9b6bed61ad36",
+  "data_manifest_sha256": "231fcd3816c2bd92f9744171a2ef093e82c272cbaba8e2b7f977916fe7d89e82",
+  "snapshot_sha256": {
+    "train_ddp_numeric.py": "9654ff39108f3ed395802043b75ecd179f2789755b8a1574eda0b2d645def47a",
+    "model_numeric_only.py": "fb1e677f93cb75d36368b869d2033f7399b8b048fa0f0478aac23b7381c2e9a1",
+    "losses.py": "fee5cd0b7de413029ea7c96280ef6675b8cab889b0633e326ef35039ef86f784",
+    "probes.py": "f62cdd3f29095ff561245c1b49f0d7dc2e479058eeb45cf176809a040fc6ee92",
+    "load_aligned_LEAVES.py": "0f9c559c28cd3cc00c80406fb1fbfac1c0f5288041627314e8c435e52cc2e36d",
+    "extract_starembed_embeddings.py": "e6eb6c404edd7188623b620f14aefd9367277de1fa5f0c976dc0f359b9a836a6",
+    "benchmarks/mlp.py": "4605b077bd06318732626118c3534e729bd9bd53ac9d6833e2fb1f8e219ec693",
+    "benchmarks/bootstrap_linear.py": "c5e50dd0d6458ce6997f4f4eaa6ab62eece72f45745bd02a7e04602adaca38f8",
+    "benchmarks/label_utils.py": "de26705d28015c14992526092c81dddf9473cddbf2376e23f98797f68697b33a"
+  },
+  "literature": {
+    "url": "https://arxiv.org/html/2511.08544v1#S6.SS1",
+    "note": "Section 6.1 recommends lambda=0.05 as a general default. Table 7 explicitly evaluates 0.02; four-view IN100 accuracies at 0.01, 0.02, 0.025 are 84.36, 84.68, 84.33 percent. This is motivation, not evidence of light-curve robustness."
+  }
+}

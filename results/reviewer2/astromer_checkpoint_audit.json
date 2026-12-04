@@ -1,0 +1,16 @@
+{
+  "original_keys": 54,
+  "remaining_matching_keys": 0,
+  "example_original": [
+    "embedding.mask_token",
+    "embedding.inv_freq",
+    "embedding.mag_projection.weight",
+    "embedding.mag_projection.bias"
+  ],
+  "example_transformed": [
+    "g.mask_token",
+    "g.inv_freq",
+    "g.mag_projection.weight",
+    "g.mag_projection.bias"
+  ]
+}

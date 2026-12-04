@@ -1,0 +1,16 @@
+{
+  "astromer2": {
+    "finite_records": 7956,
+    "records": 7956,
+    "checked_records": 7,
+    "max_error_against_original_extractor": 5.364418029785156e-07,
+    "strict_state_loading": true
+  },
+  "falco": {
+    "finite_records": 7956,
+    "records": 7956,
+    "checked_records": 7,
+    "max_error_against_original_extractor": 7.152557373046875e-07,
+    "strict_state_loading": true
+  }
+}

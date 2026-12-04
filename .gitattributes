@@ -1,0 +1,5 @@
+# Preserve original source and result bytes used for provenance hashes.
+# CSV files may use CRLF; archived helper sources retain their formatting.
+results/** -whitespace
+external_code/** -whitespace
+experiments/reference/** -whitespace

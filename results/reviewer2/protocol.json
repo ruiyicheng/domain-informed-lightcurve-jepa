@@ -1,0 +1,260 @@
+{
+  "created_utc": "2026-10-25T08:54:38.897163+00:00",
+  "source_sha256": {
+    "train_ddp_numeric.py": "9654ff39108f3ed395802043b75ecd179f2789755b8a1574eda0b2d645def47a",
+    "model_numeric_only.py": "fb1e677f93cb75d36368b869d2033f7399b8b048fa0f0478aac23b7381c2e9a1",
+    "losses.py": "fee5cd0b7de413029ea7c96280ef6675b8cab889b0633e326ef35039ef86f784",
+    "probes.py": "f62cdd3f29095ff561245c1b49f0d7dc2e479058eeb45cf176809a040fc6ee92",
+    "load_aligned_LEAVES.py": "0f9c559c28cd3cc00c80406fb1fbfac1c0f5288041627314e8c435e52cc2e36d",
+    "extract_starembed_embeddings.py": "e6eb6c404edd7188623b620f14aefd9367277de1fa5f0c976dc0f359b9a836a6",
+    "reviewer2_raw_crop.py": "5d80df8baf306d85660566d51991f47d084c537e8ceb2d8ddd82bd0371fd100f",
+    "benchmarks/mlp.py": "4605b077bd06318732626118c3534e729bd9bd53ac9d6833e2fb1f8e219ec693",
+    "benchmarks/label_utils.py": "de26705d28015c14992526092c81dddf9473cddbf2376e23f98797f68697b33a"
+  },
+  "baseline_checkpoint_sha256": "ef748e4bb23b601a2486d600d225ca55562f4d4810cd3f2d565d9b6bed61ad36",
+  "backbone": "EXP21 frozen for branch probes; new backbone from scratch for raw/crop control",
+  "feature_layout": "[g.raw,g.periodogram,g.phase_folded,r.raw,r.periodogram,r.phase_folded]; 128 dimensions per block",
+  "variants": {
+    "raw_only": [
+      0
+    ],
+    "gls_only": [
+      1
+    ],
+    "pf_only": [
+      2
+    ],
+    "without_raw": [
+      1,
+      2
+    ],
+    "without_gls_encoder": [
+      0,
+      2
+    ],
+    "without_pf": [
+      0,
+      1
+    ],
+    "view_mean": [
+      0,
+      1,
+      2
+    ]
+  },
+  "extra_control": "view_mean averages aligned views within each band before concatenating bands",
+  "crop_config": {
+    "modalities": {
+      "raw": true,
+      "periodogram": false,
+      "phase_folded": true,
+      "group": false
+    },
+    "data": {
+      "precomputed": {
+        "out_dir": "/home/rui/data/timeseries/aligned_leaves",
+        "manifest": "/home/rui/data/timeseries/aligned_leaves/manifest_no_starembed_duplicates.txt",
+        "prefer_manifest_all": true,
+        "allow_discovery_fallback": true
+      }
+    },
+    "dataloader": {
+      "batch_size": 128,
+      "batch_size_eval": 128,
+      "num_workers": 8,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "shuffle": true,
+      "drop_last": true
+    },
+    "model": {
+      "common_dim": 128,
+      "use_projection": false,
+      "projection_dim": 128,
+      "projection_hidden_dim": 256,
+      "projection_dropout": 0.0,
+      "numeric": {
+        "model_size": "gpt2",
+        "pooling": {
+          "mode": "mean",
+          "dropout": 0.0
+        },
+        "group_fusion": {
+          "enabled": false,
+          "num_layers": 1,
+          "num_heads": 4,
+          "dropout": 0.1,
+          "use_best_period": true,
+          "use_best_power": true,
+          "use_time_span": true,
+          "use_mag_std": true,
+          "use_valid_fraction": true
+        },
+        "forecast_aux": {
+          "enabled": false,
+          "horizon": 16,
+          "min_context": 32,
+          "max_samples_per_batch": 4,
+          "quantiles": [
+            0.1,
+            0.5,
+            0.9
+          ],
+          "weight": 0.2,
+          "hidden_dim": 512,
+          "dropout": 0.1
+        },
+        "raw": {
+          "rope_max_period": 1000.0,
+          "embed_dim": 256,
+          "depth": 4,
+          "heads": 4,
+          "position_mode": "time",
+          "use_uncertainty": true,
+          "num_bins": 2048,
+          "vmin": -4.0,
+          "vmax": 4.0
+        },
+        "periodogram": {
+          "rope_max_period": 10.0,
+          "embed_dim": 256,
+          "depth": 4,
+          "heads": 4,
+          "position_mode": "time",
+          "num_bins": 2048,
+          "vmin": -6.0,
+          "vmax": 0.0
+        },
+        "phase_folded": {
+          "rope_max_period": 1000.0,
+          "embed_dim": 256,
+          "depth": 4,
+          "heads": 4,
+          "position_mode": "time",
+          "use_uncertainty": true,
+          "use_normalized_phase": false
+        },
+        "inference": {
+          "min_period": 0.0069444444,
+          "max_period": 2000.0,
+          "k_periods": 1000000,
+          "chunk_size": 8192,
+          "k_top": 500,
+          "k_rand": 500,
+          "min_valid_points": 8
+        }
+      },
+      "ablations": {}
+    },
+    "loss": {
+      "views_order": [
+        "raw",
+        "raw_crop"
+      ],
+      "lejepa": {
+        "enabled": true,
+        "weight": 1,
+        "lamb": 0.02,
+        "align_to": null
+      },
+      "sigreg": {
+        "knots": 17,
+        "max_t": 3.0,
+        "proj_dim": 256,
+        "refresh_every": 0
+      },
+      "clip": {
+        "enabled": false,
+        "weight": 1.0,
+        "temperature": 0.2,
+        "symmetric": true,
+        "pairs": [
+          [
+            "raw",
+            "periodogram"
+          ],
+          [
+            "raw",
+            "phase_folded"
+          ]
+        ]
+      }
+    },
+    "split": {
+      "test_ratio": 0.1,
+      "seed": 1234
+    },
+    "probe": {
+      "enabled": true,
+      "repr_mode": "concat",
+      "use_projection_features": false,
+      "train_on_embeddings": true,
+      "train_on_projections": "false",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "eval_max_batches": 0,
+      "supervised": false
+    },
+    "training": {
+      "output_dir": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP28_lejepa_raw_crop80_no_gls_no_starembed_overlap",
+      "seed": 1234,
+      "max_steps": 10000,
+      "log_every": 10,
+      "save_every": 10000,
+      "eval_every": 2000000,
+      "grad_accum_steps": 1,
+      "grad_clip_norm": 1.0,
+      "ddp_find_unused_parameters": true,
+      "optimizer": {
+        "lr": 0.0002,
+        "weight_decay": 0.01,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08
+      },
+      "amp": {
+        "enabled": true
+      }
+    },
+    "raw_crop": {
+      "retained_fraction": 0.8,
+      "training": "random contiguous valid-observation window",
+      "inference": "central contiguous valid-observation window",
+      "independent_encoders": true,
+      "no_period_information": true,
+      "implementation": "reviewer2_raw_crop.RawCropModel",
+      "note": "phase branch configuration is reused for the second raw-time encoder; no folding"
+    }
+  },
+  "seeds": [
+    42,
+    100,
+    200,
+    300,
+    400
+  ],
+  "mlp": {
+    "batch_size": 64,
+    "lr": 0.0001,
+    "dropout": 0.1
+  },
+  "rf": {
+    "max_depth": null,
+    "min_samples_split": 10,
+    "n_estimators": 100
+  },
+  "heads": "Fixed full-model head hyperparameters; Logistic/kNN one run, RF/MLP five seeds. MLP uses validation early stopping.",
+  "limitations": "One pretraining seed; branch probes do not retrain or remove the GLS dependence of PF.",
+  "current_scope": "Per author: only frozen EXP21 view-selection head experiments and GLS-free raw+80%-crop pretraining/evaluation. No further baseline or compute experiments.",
+  "post_training_compatibility_fixes": [
+    {
+      "file": "reviewer2_raw_crop.py",
+      "original_sha256": "db7d8b56cde37a16a3f756070319c7fb857e72315983b767ee73a92d7a6c98ff",
+      "updated_sha256": "5d80df8baf306d85660566d51991f47d084c537e8ceb2d8ddd82bd0371fd100f",
+      "date": "2026-10-25T14:29:48.486344+00:00",
+      "reason": "DataParallel replicas have empty parameters() iterator; get device from embedding.weight tensor instead. No weight or mathematical operation changed; completed checkpoint preserved."
+    }
+  ]
+}

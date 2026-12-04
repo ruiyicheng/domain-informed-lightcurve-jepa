@@ -1,10 +1,15 @@
 cff-version: 1.2.0
-title: "Domain-Informed Multi-View Self-Distillation for Astronomical Light-Curve Representation Learning with JEPA"
-message: "If you use this code or checkpoint, please cite the associated paper."
+title: "Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning with JEPA"
+message: "If you use this software, please cite the associated paper."
 type: software
 authors:
   - family-names: Rui
     given-names: Yicheng
+    affiliation: Shanghai Jiao Tong University
+    email: ruiyicheng@sjtu.edu.cn
+  - family-names: Feng
+    given-names: Fabo
+    affiliation: Shanghai Jiao Tong University
+    email: ffeng@sjtu.edu.cn
 repository-code: "https://github.com/ruiyicheng/domain-informed-lightcurve-jepa"
 license: MIT
-date-released: 2026-06-26

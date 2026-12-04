@@ -1,0 +1,16 @@
+{
+  "metric": "per-class F1; gain in percentage points = full model minus ablation",
+  "paper_comparison": "EXP21 versus retrained EXP26; original model-specific selected head hyperparameters",
+  "frozen_comparison": "EXP21 frozen, GLS branch dropped at probing; fixed full-model head hyperparameters",
+  "gls_free_comparison": "Retrained raw+80% crop; no periodogram or folding; fixed full-model head hyperparameters",
+  "MLP_RF_seeds": [
+    42,
+    100,
+    200,
+    300,
+    400
+  ],
+  "Logistic_kNN_seeds": [
+    42
+  ]
+}

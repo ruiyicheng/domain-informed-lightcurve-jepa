@@ -1,0 +1,28 @@
+{
+  "size": "s",
+  "parameters": 5931110,
+  "checkpoint": "/home/rui/code/algorithm_base/timeseries/astroco/upstream/astroco_s.ckpt",
+  "checkpoint_sha256": "29195d7a10e12bd6caef901261147e87208795fb313288ba78b4de0748b38296",
+  "checkpoint_global_step": 182249,
+  "strict_encoder_loading": true,
+  "loaded_state_keys": 124,
+  "excluded_state_keys": [
+    "reglayer.reg_layer.weight",
+    "reglayer.reg_layer.bias",
+    "reglayer.bn_0.weight",
+    "reglayer.bn_0.bias",
+    "add_mask_token.token"
+  ],
+  "revision": "6359d10cd16023029e00acb1f8726238ccf51923",
+  "source": "https://huggingface.co/AntonyT1207/AstroCo",
+  "script_sha256": "22e96f2c7b9780848b2cb179186cb1a77c80ad4a8831c81448ea1853e72b5b11",
+  "precision": "FP32",
+  "pretraining": "Released MACHO R-band checkpoint; no LEAVES pretraining or StarEmbed encoder fine-tuning",
+  "input_protocol": "Finite observed times/magnitudes/absolute errors; sort time; last up to 200 observations; zero-mean time and magnitude per window; no padding",
+  "representation": "Official learned layer mixture; mean over valid observations; concatenate g then r",
+  "adaptation": "Same single-band encoder applied independently to ZTF g and r",
+  "window_selection": "Fixed before test evaluation; no tuning on validation or test",
+  "compatibility": "Import path fix only; original forward unchanged",
+  "device": "Tesla V100-SXM2-32GB",
+  "started_utc": "2026-10-26T02:42:50.870381+00:00"
+}

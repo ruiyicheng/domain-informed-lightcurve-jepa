@@ -1,0 +1,44 @@
+{
+  "0.01": {
+    "parameters": 11140992,
+    "initial_weights_identical": true,
+    "lambda": 0.01
+  },
+  "0.02": {
+    "parameters": 11140992,
+    "initial_weights_identical": true,
+    "lambda": 0.02
+  },
+  "0.04": {
+    "parameters": 11140992,
+    "initial_weights_identical": true,
+    "lambda": 0.04
+  },
+  "baseline_features": {
+    "shapes": [
+      [
+        27999,
+        768
+      ],
+      [
+        3967,
+        768
+      ],
+      [
+        7956,
+        768
+      ]
+    ],
+    "classes": [
+      "EW",
+      "EA",
+      "RRab",
+      "RRc",
+      "RRd",
+      "RS_CVn",
+      "LPV"
+    ],
+    "finite": true,
+    "labels_match": true
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "final_step": 10000,
+  "logged_records": 1000,
+  "last_logged_step": 9990,
+  "nonfinite_logged_steps": 0
+}

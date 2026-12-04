@@ -1,0 +1,155 @@
+{
+  "seeds": [
+    42,
+    100,
+    200,
+    300,
+    400
+  ],
+  "rows": [
+    {
+      "label": "Hand-crafted",
+      "emb_dir": "<LOCAL_TIMESERIES_ROOT>/hand_crafted_feature/handcrafted_out",
+      "mlp_best_run": "<LOCAL_TIMESERIES_ROOT>/hand_crafted_feature/handcrafted_out/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 128,
+        "lr": 0.001,
+        "dropout": 0.0,
+        "original_log_dir": "<LOCAL_TIMESERIES_ROOT>/hand_crafted_feature/handcrafted_out/mlp/handcrafted_out_concat_bs128_lr0.001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<LOCAL_TIMESERIES_ROOT>/hand_crafted_feature/handcrafted_out/rf/handcrafted_out_concat_seed42_20260104_134113/rf_summary.json"
+    },
+    {
+      "label": "Chronos-2",
+      "emb_dir": "<LOCAL_TIMESERIES_ROOT>/Chronos-2/emb",
+      "mlp_best_run": "<LOCAL_TIMESERIES_ROOT>/Chronos-2/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 256,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "<LOCAL_TIMESERIES_ROOT>/Chronos-2/mlp/emb_concat_bs256_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<LOCAL_TIMESERIES_ROOT>/Chronos-2/rf/emb_concat_seed42_20260104_142112/rf_summary.json"
+    },
+    {
+      "label": "Chronos-Bolt",
+      "emb_dir": "<LOCAL_TIMESERIES_ROOT>/Chronos-bolt",
+      "mlp_best_run": "<LOCAL_TIMESERIES_ROOT>/my_star_embed/sweep_results_npz/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 128,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "sweep_results_npz/Chronos-bolt_concat_bs128_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<LOCAL_TIMESERIES_ROOT>/my_star_embed/rf_results_npz/Chronos-bolt_concat_seed42_20251231_005032/rf_summary.json"
+    },
+    {
+      "label": "Astromer-2",
+      "emb_dir": "<LOCAL_TIMESERIES_ROOT>/astromer-2/starembed_embeddings_astromer2_no_starembed_overlap_exp10_size",
+      "mlp_best_run": "<LOCAL_TIMESERIES_ROOT>/astromer-2/starembed_embeddings_astromer2_no_starembed_overlap_exp10_size/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 128,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "<LOCAL_TIMESERIES_ROOT>/astromer-2/starembed_embeddings_astromer2_no_starembed_overlap_exp10_size/benchmark/x/mlp/starembed_embeddings_astromer2_no_starembed_overlap_exp10_size_concat_bs128_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<LOCAL_TIMESERIES_ROOT>/astromer-2/starembed_embeddings_astromer2_no_starembed_overlap_exp10_size/benchmark/x/rf/starembed_embeddings_astromer2_no_starembed_overlap_exp10_size_concat_seed42_20260621_063717/rf_summary.json"
+    },
+    {
+      "label": "FALCO",
+      "emb_dir": "<LOCAL_TIMESERIES_ROOT>/falco/starembed_embeddings_falco_no_starembed_overlap_exp10_size",
+      "mlp_best_run": "<LOCAL_TIMESERIES_ROOT>/falco/starembed_embeddings_falco_no_starembed_overlap_exp10_size/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 128,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "<LOCAL_TIMESERIES_ROOT>/falco/starembed_embeddings_falco_no_starembed_overlap_exp10_size/benchmark/x/mlp/starembed_embeddings_falco_no_starembed_overlap_exp10_size_concat_bs128_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<LOCAL_TIMESERIES_ROOT>/falco/starembed_embeddings_falco_no_starembed_overlap_exp10_size/benchmark/x/rf/starembed_embeddings_falco_no_starembed_overlap_exp10_size_concat_seed42_20260621_055848/rf_summary.json"
+    },
+    {
+      "label": "Without C-RoPE",
+      "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP22_lejepa_no_crope_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+      "mlp_best_run": "<SUPPLEMENT_ROOT>/runs/EXP22_lejepa_no_crope_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 256,
+        "lr": 0.0001,
+        "dropout": 0.1,
+        "original_log_dir": "<SUPPLEMENT_ROOT>/runs/EXP22_lejepa_no_crope_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/EXP22_lejepa_no_crope_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_bs256_lr0.0001_do0.1_s42/version_0"
+      },
+      "rf_summary": "<SUPPLEMENT_ROOT>/runs/EXP22_lejepa_no_crope_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/rf/EXP22_lejepa_no_crope_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_seed42_20260623_004730/rf_summary.json"
+    },
+    {
+      "label": "Without EANE",
+      "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP23_lejepa_no_erroraware_numeric_embedding_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+      "mlp_best_run": "<SUPPLEMENT_ROOT>/runs/EXP23_lejepa_no_erroraware_numeric_embedding_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 32,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "<SUPPLEMENT_ROOT>/runs/EXP23_lejepa_no_erroraware_numeric_embedding_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/EXP23_lejepa_no_erroraware_numeric_embedding_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_bs32_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<SUPPLEMENT_ROOT>/runs/EXP23_lejepa_no_erroraware_numeric_embedding_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/rf/EXP23_lejepa_no_erroraware_numeric_embedding_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_seed42_20260623_013653/rf_summary.json"
+    },
+    {
+      "label": "Without raw",
+      "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP24_lejepa_no_raw_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+      "mlp_best_run": "<SUPPLEMENT_ROOT>/runs/EXP24_lejepa_no_raw_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 64,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "<SUPPLEMENT_ROOT>/runs/EXP24_lejepa_no_raw_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/EXP24_lejepa_no_raw_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_bs64_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<SUPPLEMENT_ROOT>/runs/EXP24_lejepa_no_raw_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/rf/EXP24_lejepa_no_raw_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_seed42_20260623_021700/rf_summary.json"
+    },
+    {
+      "label": "Without PF",
+      "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP25_lejepa_no_phase_folding_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+      "mlp_best_run": "<SUPPLEMENT_ROOT>/runs/EXP25_lejepa_no_phase_folding_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 256,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "<SUPPLEMENT_ROOT>/runs/EXP25_lejepa_no_phase_folding_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/EXP25_lejepa_no_phase_folding_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_bs256_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<SUPPLEMENT_ROOT>/runs/EXP25_lejepa_no_phase_folding_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/rf/EXP25_lejepa_no_phase_folding_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_seed42_20260623_025356/rf_summary.json"
+    },
+    {
+      "label": "Without GLS",
+      "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP26_lejepa_no_gls_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+      "mlp_best_run": "<SUPPLEMENT_ROOT>/runs/EXP26_lejepa_no_gls_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 64,
+        "lr": 0.0001,
+        "dropout": 0.0,
+        "original_log_dir": "<SUPPLEMENT_ROOT>/runs/EXP26_lejepa_no_gls_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/EXP26_lejepa_no_gls_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_bs64_lr0.0001_do0.0_s42/version_0"
+      },
+      "rf_summary": "<SUPPLEMENT_ROOT>/runs/EXP26_lejepa_no_gls_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/rf/EXP26_lejepa_no_gls_branch_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_seed42_20260623_033440/rf_summary.json"
+    },
+    {
+      "label": "CLIP loss",
+      "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP27_clip_only_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+      "mlp_best_run": "<SUPPLEMENT_ROOT>/runs/EXP27_clip_only_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 256,
+        "lr": 0.0001,
+        "dropout": 0.1,
+        "original_log_dir": "<SUPPLEMENT_ROOT>/runs/EXP27_clip_only_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/EXP27_clip_only_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_bs256_lr0.0001_do0.1_s42/version_0"
+      },
+      "rf_summary": "<SUPPLEMENT_ROOT>/runs/EXP27_clip_only_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/rf/EXP27_clip_only_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_seed42_20260623_042108/rf_summary.json"
+    },
+    {
+      "label": "Our full model",
+      "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+      "mlp_best_run": "<SUPPLEMENT_ROOT>/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/best_run.txt",
+      "mlp_hyperparams": {
+        "batch_size": 64,
+        "lr": 0.0001,
+        "dropout": 0.1,
+        "original_log_dir": "<SUPPLEMENT_ROOT>/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/mlp/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_bs64_lr0.0001_do0.1_s42/version_0"
+      },
+      "rf_summary": "<SUPPLEMENT_ROOT>/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features/benchmark/x/rf/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features_concat_seed42_20260621_232220/rf_summary.json"
+    }
+  ]
+}

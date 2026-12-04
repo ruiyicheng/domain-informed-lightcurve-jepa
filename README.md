@@ -1,50 +1,12 @@
 # Domain-Informed Light-Curve JEPA
 
-Code and experimental artifacts for **Domain-Informed Multi-View Self-Distillation for Astronomical Light-Curve Representation Learning with JEPA**.
+Code, small data examples, and experimental results for **Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning with JEPA**.
 
-The model learns global representations of irregular astronomical light curves using three domain-informed views:
+**Yicheng Rui and Fabo Feng**, Shanghai Jiao Tong University. Corresponding author: [Yicheng Rui](mailto:ruiyicheng@sjtu.edu.cn).
 
-- raw light curve,
-- Generalized Lomb-Scargle periodogram,
-- phase-folded light curve.
+The model encodes raw light curves, generalized Lomb–Scargle (GLS) periodograms, and phase-folded light curves with continuous RoPE and uncertainty-aware numeric embeddings. LeJEPA aligns the views and applies SIGReg separately to each view's minibatch distribution. There is no teacher–student self-distillation pair. Frozen view embeddings are concatenated for downstream tasks.
 
-Each view is encoded by a numeric Transformer with continuous RoPE for irregular times and error-aware numeric embeddings for measurement uncertainty. The encoders are trained with multi-view LeJEPA self-distillation. For downstream use, the view embeddings are concatenated.
-
-## Repository Contents
-
-- `model_numeric_only.py`: multi-view numeric Transformer backbone, C-RoPE, error-aware numeric embeddings, pooling, and view heads.
-- `losses.py`: LeJEPA, SIGReg, and optional CLIP-style multi-view losses.
-- `train_ddp_numeric.py`: distributed pretraining entry point.
-- `extract_starembed_embeddings.py`: export frozen embeddings for StarEmbed-style evaluation.
-- `run_starembed_benchmarks.py`: wrapper for StarEmbed downstream benchmarks.
-- `benchmark_pyrregular.py`, `pretrain_pyrregular.py`, `pyrregular_utils.py`: PYRREGULAR adaptation/evaluation utilities.
-- `configs/exp21_lejepa_mean_pooling_no_group.yaml`: main no-overlap EXP21 configuration used for the released checkpoint.
-- `results/`: lightweight paper-linked summaries, reports, and figures.
-
-Large checkpoints and embedding matrices are intentionally not tracked by git.
-
-## Released Checkpoint
-
-The EXP21 no-overlap mean-pooling checkpoint is released on Hugging Face:
-
-```text
-https://huggingface.co/ruiyicheng/domain-informed-lightcurve-jepa-exp21
-```
-
-Expected file:
-
-```text
-ckpt_final.pt
-```
-
-This checkpoint corresponds to:
-
-```text
-runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap/ckpt_final.pt
-configs/exp21_lejepa_mean_pooling_no_group.yaml
-```
-
-## Installation
+## Start here
 
 ```bash
 git clone https://github.com/ruiyicheng/domain-informed-lightcurve-jepa.git
@@ -52,75 +14,60 @@ cd domain-informed-lightcurve-jepa
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+CUDA_VISIBLE_DEVICES="" PYTHONPATH=code python code/train_ddp_numeric.py \
+  --config configs/exp21_smoke_sample.yaml
 ```
 
-The experiments were run in a PyTorch/CUDA environment. StarEmbed and LEAVES data are external and are not redistributed in this repository.
+The smoke configuration runs two small training steps using the included examples; it does not reproduce the paper-scale results. See [REPRODUCIBILITY_GUIDE.md](REPRODUCIBILITY_GUIDE.md) for pretraining, embedding extraction, fixed-head evaluation, and the additional ablations.
 
-## Pretraining
+## Additional results
 
-Edit `configs/exp21_lejepa_mean_pooling_no_group.yaml` so that:
+[Supplementary results](docs/SUPPLEMENTARY_RESULTS.md) contains the numerical tables and interpretation. CSVs, per-seed scores, protocols, and latency measurements are included in `results/`.
 
-- `data.precomputed.out_dir` points to the precomputed aligned LEAVES directory,
-- `data.precomputed.manifest` points to the LEAVES manifest with StarEmbed duplicates removed,
-- `training.output_dir` points to your desired run directory.
+| Experiment | Main result on StarEmbed seven-class test classification |
+| --- | --- |
+| Full model | MLP macro-F1 73.99 ± 1.01%; random forest 77.39 ± 0.14% |
+| SIGReg weight sensitivity | MLP macro-F1 73.87 / 73.99 / 73.73% at λ = 0.01 / 0.02 / 0.04 |
+| Fully GLS-free raw + 80% crop | MLP macro-F1 64.69 ± 2.55% |
+| Frozen individual views | Raw / GLS / phase MLP macro-F1 67.12 / 63.23 / 65.19% |
+| AstroCo-S pretrained locally on LEAVES | MLP macro-F1 61.38 ± 0.86% with up to 1,000 observations |
 
-Then run:
+Uncertainty is sample SD across five downstream classifier seeds, not pretraining seeds. AstroCo uses a documented local reconstruction implementation; its comparison does not equalize architecture or FLOPs. See [AstroCo details](docs/ASTROCO_LEAVES.md).
+
+On a V100, batch-one two-band inference takes 26.80 ms with all views cached (85.39 MiB peak allocated GPU memory), or 457.17 ms with fresh GLS and view construction (218.83 MiB). These are full-test means over 7,956 records and exclude disk I/O/startup. [Timing details and baselines](docs/INFERENCE_BENCHMARK.md).
+
+## Repository layout
+
+- `code/`: model, loss, training, extraction, preprocessing, evaluation, and analysis scripts.
+- `configs/`: main model, ablations, lambda variants, raw-crop control, and smoke configuration.
+- `external_code/my_star_embed/`: benchmark scripts used by the packaged wrapper.
+- `data_examples/`: small precomputed examples for smoke tests.
+- `results/exp21/` and `results/synthetic_recovery/`: original compact main-model and synthetic results.
+- `results/lambda_sensitivity/`: full-data and few-shot sensitivity results.
+- `results/reviewer2/`: frozen-view probes, crop control, class-wise gains, compute results, and AstroCo results.
+- `results/inference_latency_exp21_v100/`: per-record fresh-GLS latency measurements and distributions.
+- `experiments/reference/`: original supplementary experiment orchestration, preserved as provenance; see its README before using it.
+
+Large datasets, checkpoints, and embedding matrices are not included. Full reproduction requires the LEAVES/StarEmbed data and either training the model or obtaining the corresponding checkpoint. No checkpoint download is implied by this release.
+
+## Result provenance
+
+Read [RESULTS_STATUS.md](docs/RESULTS_STATUS.md) before reusing historical baseline scores. The original Astromer-2/FALCO classification artifacts have known extraction issues; they are separated under `results/legacy_classification_uncertainty/`. Corrected finite embeddings and strict checkpoint-loading audits support the new compute measurements, but do not retrospectively validate old classification tables.
+
+Check the included numeric summaries and file hashes without a GPU:
 
 ```bash
-torchrun --standalone --nproc_per_node=8 \
-  train_ddp_numeric.py \
-  --config configs/exp21_lejepa_mean_pooling_no_group.yaml
+python code/verify_release.py
 ```
-
-The released run used 10,000 optimization steps, batch size 128, three views, mean pooling, LeJEPA with `lambda=0.02`, and no group branch.
-
-## Export StarEmbed Embeddings
-
-```bash
-python extract_starembed_embeddings.py \
-  --config configs/exp21_lejepa_mean_pooling_no_group.yaml \
-  --ckpt ckpt_final.pt \
-  --out_dir runs/EXP21_starembed_features \
-  --out_info embeddings \
-  --repr_mode concat \
-  --batch_size 256 \
-  --num_workers 8 \
-  --num_gpus 1 \
-  --save_y_str
-```
-
-## Run StarEmbed Benchmarks
-
-```bash
-python run_starembed_benchmarks.py \
-  --features_dir runs/EXP21_starembed_features \
-  --out_dir runs/EXP21_starembed_features/benchmark \
-  --mlp_accelerator auto \
-  --mlp_devices 1 \
-  --mlp_num_workers 8
-```
-
-## Key Results
-
-From the paper:
-
-- StarEmbed: the full model outperforms hand-crafted features on 15 of 16 classification metrics.
-- Few-shot linear probing macro-F1: `42.56 +/- 7.21` with one sample per class and `63.58 +/- 1.20` with 100 samples per class.
-- Photometric zero-point drift detection F1 for the full model: `0.8292`, `0.9660`, `0.9936`, and `0.9964` for drift ranges `(0.05, 0.1)`, `(0.1, 0.3)`, `(0.3, 0.5)`, and `(0.5, 1.0)`.
-- PYRREGULAR adaptation: the adapted variant matches or exceeds previous state of the art on 5 of 12 irregular time-series datasets.
-
-Local EXP21 result files are summarized under `results/exp21/`.
-
-## Notes On Data Leakage Control
-
-For the no-overlap LEAVES pretraining run, LEAVES targets cross-matched to StarEmbed sources were removed before pretraining. The paper describes the cross-match procedure using Gaia DR3 source identifiers and a positional match within 2 arcsec.
 
 ## Citation
 
 ```bibtex
-@misc{rui2026domaininformedjepa,
-  title  = {Domain-Informed Multi-View Self-Distillation for Astronomical Light-Curve Representation Learning with JEPA},
-  author = {Rui, Yicheng},
-  year   = {2026}
+@misc{rui_domain_informed_jepa,
+  title = {Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning with JEPA},
+  author = {Rui, Yicheng and Feng, Fabo},
+  howpublished = {\url{https://github.com/ruiyicheng/domain-informed-lightcurve-jepa}}
 }
 ```
+
+Publication identifiers can be added when available. See [CITATION.cff](CITATION.cff) for machine-readable authorship and [LICENSE](LICENSE) for the project license.

@@ -1,0 +1,131 @@
+modalities:
+  raw: true
+  periodogram: true
+  phase_folded: true
+  group: false
+data:
+  precomputed:
+    out_dir: data_examples/aligned_leaves_sample
+    manifest: null
+    prefer_manifest_all: false
+    allow_discovery_fallback: true
+dataloader:
+  batch_size: 2
+  batch_size_eval: 2
+  num_workers: 0
+  pin_memory: false
+  persistent_workers: false
+  shuffle: true
+  drop_last: false
+model:
+  common_dim: 16
+  use_projection: false
+  projection_dim: 16
+  projection_hidden_dim: 32
+  projection_dropout: 0.0
+  numeric:
+    model_size: gpt2
+    pooling:
+      mode: mean
+      dropout: 0.0
+    group_fusion:
+      enabled: false
+      num_layers: 1
+      num_heads: 2
+      dropout: 0.0
+      use_best_period: true
+      use_best_power: true
+      use_time_span: true
+      use_mag_std: true
+      use_valid_fraction: true
+    forecast_aux:
+      enabled: false
+    raw:
+      rope_max_period: 1000.0
+      embed_dim: 32
+      depth: 1
+      heads: 2
+      position_mode: time
+      use_uncertainty: true
+      num_bins: 256
+      vmin: -4.0
+      vmax: 4.0
+    periodogram:
+      rope_max_period: 10.0
+      embed_dim: 32
+      depth: 1
+      heads: 2
+      position_mode: time
+      num_bins: 256
+      vmin: -6.0
+      vmax: 0.0
+    phase_folded:
+      rope_max_period: 1000.0
+      embed_dim: 32
+      depth: 1
+      heads: 2
+      position_mode: time
+      use_uncertainty: true
+      use_normalized_phase: true
+    inference:
+      min_period: 0.0069444444
+      max_period: 2000.0
+      k_periods: 1000
+      chunk_size: 256
+      k_top: 50
+      k_rand: 50
+      min_valid_points: 8
+  ablations: {}
+loss:
+  views_order:
+    - raw
+    - periodogram
+    - phase_folded
+  lejepa:
+    enabled: true
+    weight: 1.0
+    lamb: 0.02
+    align_to: null
+  sigreg:
+    knots: 5
+    max_t: 3.0
+    proj_dim: 32
+    refresh_every: 0
+  clip:
+    enabled: false
+    weight: 1.0
+    temperature: 0.2
+    symmetric: true
+    pairs:
+      - [raw, periodogram]
+      - [raw, phase_folded]
+split:
+  test_ratio: 0.2
+  seed: 1234
+probe:
+  enabled: false
+  repr_mode: concat
+  use_projection_features: false
+  train_on_embeddings: true
+  train_on_projections: false
+  lr: 0.001
+  weight_decay: 0.0
+  eval_max_batches: 0
+  supervised: false
+training:
+  output_dir: runs/smoke_exp21_sample
+  seed: 1234
+  max_steps: 2
+  log_every: 1
+  save_every: 2
+  eval_every: 1000000
+  grad_accum_steps: 1
+  grad_clip_norm: 1.0
+  ddp_find_unused_parameters: true
+  optimizer:
+    lr: 0.0002
+    weight_decay: 0.01
+    betas: [0.9, 0.999]
+    eps: 1.0e-08
+  amp:
+    enabled: false

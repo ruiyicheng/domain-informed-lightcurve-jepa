@@ -1,0 +1,140 @@
+% Copy-paste replacements for Equation (1), its explanatory text, and Algorithm 1.
+% Source manuscript: Domain-Informed Multi-View Self-Distillation for
+% Astronomical Light-Curve Representation Learning with JEPA Architecture.zip
+% Applies to both paper.tex and arxivversion.tex in that archive.
+% Verified against AAAI27_code_data_supplement/code/losses.py,
+% code/model_numeric_only.py, code/train_ddp_numeric.py, and
+% configs/exp21_lejepa_mean_pooling_no_group.yaml.
+% Required packages (already present in both manuscript preambles):
+% amsmath, amssymb, algorithm, algpseudocode.
+% Replace the original equation and its following definition paragraph;
+% do not retain the old centroid-distribution definition of SIGReg.
+
+% ==================== Equation (1) and definitions ====================
+Let $B$ denote the number of light curves in a training minibatch,
+$V=3$ the number of views, and $D$ the embedding dimension.
+For light curve $b$, let $z_b^{(v)}\in\mathbb{R}^{D}$ be its embedding
+from view $v$, and define its cross-view centroid as
+$\bar z_b=V^{-1}\sum_{v=1}^{V}z_b^{(v)}$.
+The training objective is
+\begin{equation}
+\label{eq:lejepa}
+\begin{aligned}
+\mathcal{L}_{\mathrm{LeJEPA}}
+ &= (1-\lambda)\mathcal{L}_{\mathrm{inv}}
+    +\lambda\mathcal{L}_{\mathrm{SIGReg}},\\
+\mathcal{L}_{\mathrm{inv}}
+ &= \frac{1}{BVD}\sum_{b=1}^{B}\sum_{v=1}^{V}
+    \left\|z_b^{(v)}-\bar z_b\right\|_2^2,\\
+\mathcal{L}_{\mathrm{SIGReg}}
+ &= \frac{B}{VK}\sum_{v=1}^{V}\sum_{k=1}^{K}
+    \sum_{j=0}^{J-1}\omega_j
+    \left|\widehat\phi_{v,k}(s_j)-e^{-s_j^2/2}\right|^2 .
+\end{aligned}
+\end{equation}
+Here the empirical characteristic function is computed across the
+minibatch separately for each view:
+\[
+\widehat\phi_{v,k}(s)
+ = \frac{1}{B}\sum_{b=1}^{B}
+   \exp\!\left(\mathrm{i}s\,a_k^{\mathsf T}z_b^{(v)}\right),
+\qquad \mathrm{i}^2=-1.
+\]
+Each unit direction $a_k=u_k/\|u_k\|_2$, with
+$u_k\sim\mathcal{N}(0,I_D)$, is sampled once and kept fixed during
+training; the same directions are used for all views.
+We use $D=128$, $K=256$, $J=17$, and $\lambda=0.02$.
+The quadrature nodes and weights are
+\[
+\begin{gathered}
+\Delta s=\frac{3}{J-1},\qquad s_j=j\Delta s,\\
+\omega_j=e^{-s_j^2/2}
+\begin{cases}
+\Delta s, & j\in\{0,J-1\},\\
+2\Delta s, & 1\leq j\leq J-2.
+\end{cases}
+\end{gathered}
+\]
+These weights implement the trapezoidal approximation over $[-3,3]$
+using the symmetry of the characteristic-function discrepancy.
+The target characteristic function is $e^{-s^2/2}$, and the Gaussian
+weight is the unnormalized function $w(s)=e^{-s^2/2}$.
+The invariance loss averages over samples, views, and embedding
+coordinates; SIGReg averages over views and projection directions
+and includes the factor $B$, as in the implementation.
+In particular, SIGReg regularizes each view's minibatch distribution,
+not the distribution of centroids.
+Gradients propagate through all embeddings and their centroids;
+there is no stop-gradient operation, learned predictor, or
+teacher--student pair.
+In distributed training, $B$ is the gathered minibatch size across
+workers. Each worker uses its own fixed projection bank, and
+parameter gradients are averaged across workers.
+
+% ==================== Replacement Algorithm 1 ====================
+\begin{algorithm*}[t]
+\caption{Domain-Informed Multi-View Invariance Learning}
+\label{alg:domain_informed_multiview}
+\begin{algorithmic}[1]
+\Require Training light curves $\mathcal{D}$; view functions
+$\{g_v\}_{v=1}^{V}$; encoders $\{f_{\theta_v}\}_{v=1}^{V}$;
+pooling/output maps $\{h_{\psi_v}\}_{v=1}^{V}$;
+$V=3$, $D=128$, $K=256$, $J=17$, $\lambda=0.02$.
+\Ensure Trained view encoders and pooling/output maps.
+\State Sample $u_k\sim\mathcal{N}(0,I_D)$ and set
+$a_k\gets u_k/\|u_k\|_2$ for $k=1,\ldots,K$.
+\Comment{Fixed random directions, shared across views}
+\State Set $s_j\gets 3j/(J-1)$ and $\omega_j$ as defined above,
+for $j=0,\ldots,J-1$.
+\For{each training step}
+    \State Sample a minibatch $\mathcal{B}=\{T_b\}_{b=1}^{B}$ from
+    $\mathcal{D}$, where each $T_b$ is a complete light curve.
+    \For{$v=1,\ldots,V$}
+        \State $X_b^{(v)}\gets g_v(T_b)$ for each $b$.
+        \Comment{Raw, GLS, and GLS-derived phase-folded views; may be cached}
+        \State $H_b^{(v)}\gets f_{\theta_v}(X_b^{(v)})$ for each $b$.
+        \Comment{C-RoPE; EANE where uncertainties are available}
+        \State $z_b^{(v)}\gets h_{\psi_v}(H_b^{(v)})$ for each $b$.
+        \Comment{Masked mean pooling and a linear output map}
+    \EndFor
+    \State In distributed training, gather each view's embeddings
+    across workers with gradient preservation; $B$ denotes the gathered size.
+    \State $\bar z_b\gets V^{-1}\sum_{v=1}^{V}z_b^{(v)}$
+    for each $b$.
+    \State $\displaystyle\mathcal{L}_{\mathrm{inv}}\gets
+    \frac{1}{BVD}\sum_{b=1}^{B}\sum_{v=1}^{V}
+    \|z_b^{(v)}-\bar z_b\|_2^2$.
+    \For{$v=1,\ldots,V$}
+        \State $\displaystyle\widehat\phi_{v,k}(s_j)\gets
+        \frac{1}{B}\sum_{b=1}^{B}
+        \exp\!\left(\mathrm{i}s_j a_k^{\mathsf T}z_b^{(v)}\right)$
+        for all $k,j$.
+        \State $\displaystyle\mathcal{S}_v\gets
+        \frac{B}{K}\sum_{k=1}^{K}\sum_{j=0}^{J-1}
+        \omega_j\left|\widehat\phi_{v,k}(s_j)-e^{-s_j^2/2}\right|^2$.
+        \Comment{Regularize this view's minibatch}
+    \EndFor
+    \State $\mathcal{L}_{\mathrm{SIGReg}}\gets
+    V^{-1}\sum_{v=1}^{V}\mathcal{S}_v$.
+    \State $\mathcal{L}_{\mathrm{LeJEPA}}\gets
+    (1-\lambda)\mathcal{L}_{\mathrm{inv}}
+    +\lambda\mathcal{L}_{\mathrm{SIGReg}}$.
+    \State Backpropagate through all $z_b^{(v)}$ and $\bar z_b$;
+    update $\{\theta_v,\psi_v\}_{v=1}^{V}$ with the optimizer.
+    \Comment{Average parameter gradients across workers if distributed}
+\EndFor
+\State \Return $\{f_{\theta_v},h_{\psi_v}\}_{v=1}^{V}$;
+use $[z^{(1)};\ldots;z^{(V)}]$ for downstream representation.
+\end{algorithmic}
+\end{algorithm*}
+
+% Consistency notes for manual editing:
+% 1. Keep "multi-view invariance learning" / "multi-view self-supervision"
+%    instead of teacher-student "self-distillation" in the surrounding text.
+% 2. The main exp21 model has use_projection=false: there is no additional
+%    projection MLP. The learned linear output map after mean pooling remains.
+% 3. The PYRREGULAR combined-loss equation in the appendix repeats the old
+%    centroid SIGReg definition. Replace its LeJEPA subterms consistently;
+%    the additional CLIP loss belongs only to that adapted variant.
+% 4. The factor D^{-1}, factor B, quadrature scale, and absence of a normalizing
+%    constant in w(s) matter for preserving the meaning of lambda=0.02.

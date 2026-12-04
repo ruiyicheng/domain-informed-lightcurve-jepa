@@ -1,5 +1,5 @@
 {
-  "emb_dir": "/home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features",
+  "emb_dir": "<SUPPLEMENT_ROOT>/runs/EXP21_lejepa_mean_pooling_no_group_no_starembed_overlap_starembed_features",
   "scenario": "concat",
   "standardize": false,
   "best_params": {

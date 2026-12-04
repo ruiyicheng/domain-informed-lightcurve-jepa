@@ -1,0 +1,14 @@
+{
+  "completed_utc": "2026-10-25T14:25:06.238629+00:00",
+  "command": [
+    "/home/rui/miniconda3/envs/timeseries/bin/python",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--nproc_per_node=8",
+    "/home/rui/code/algorithm_base/timeseries/clip_experiments/results/reviewer2/code/reviewer2_raw_crop.py",
+    "train",
+    "--config",
+    "/home/rui/code/algorithm_base/timeseries/clip_experiments/results/reviewer2/raw_crop80/config.yaml"
+  ]
+}

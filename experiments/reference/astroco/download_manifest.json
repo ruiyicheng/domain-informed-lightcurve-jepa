@@ -1,0 +1,56 @@
+{
+  "repo": "AntonyT1207/AstroCo",
+  "revision": "6359d10cd16023029e00acb1f8726238ccf51923",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 6475,
+      "sha256": "1f4fbc0e46f82b332fc7f58d65cec3e18284e5f1af63e388d18e662290fd72db"
+    },
+    {
+      "path": "classification_data_link.md",
+      "size": 237,
+      "sha256": "c1cd2dc6b6236af76edb58e4ac08474b3d67e9718c572873b4f4413f96d59f68"
+    },
+    {
+      "path": "astro_model_arch/Astroco.py",
+      "size": 6255,
+      "sha256": "916aec4a042c0774a3c05f4e9729ebeaf575b7169e4f9b4cd05d0ffd83254591"
+    },
+    {
+      "path": "astro_model_arch/AstromerPosEmbedding.py",
+      "size": 1162,
+      "sha256": "9af536e15f2f436eb1c3d792b0d509a74cb0de648db79672a5f1691b6aa77c5e"
+    },
+    {
+      "path": "astro_model_arch/hyparams_astroco_s.yaml",
+      "size": 1322,
+      "sha256": "c04b9fef8cc63d7287708623edd29b87ac05af9ba2014a4921b8b8e49d7e1a91"
+    },
+    {
+      "path": "astro_model_arch/hyparams_astroco_l.yaml",
+      "size": 1313,
+      "sha256": "8df8cac41c5ba9383ec4a926dc738afa5e0234dfd3a16976e026ad8b3c4f3036"
+    },
+    {
+      "path": "astroco_model_summary/Astroco_S_Summary_model_lightning.txt",
+      "size": 6777,
+      "sha256": "fbd7fbcb74ac1903c6787be89e87f4fe44193447e4ea3e864a8a83e3817665ea"
+    },
+    {
+      "path": "astroco_model_summary/Astroco_L_Summary_model_lightning.txt",
+      "size": 17943,
+      "sha256": "108aee6decff0391767f1c89c8f930f2ec60967a36aa437dd636015230ba895b"
+    },
+    {
+      "path": "astroco_s.ckpt",
+      "size": 71334080,
+      "sha256": "29195d7a10e12bd6caef901261147e87208795fb313288ba78b4de0748b38296"
+    },
+    {
+      "path": "astroco_l.ckpt",
+      "size": 182674489,
+      "sha256": "440c9f2d1bbc9cd4004d06e34d7c166e3a98675cc1d31bbd4c5591a6acfdbfc7"
+    }
+  ]
+}

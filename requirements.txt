@@ -10,3 +10,6 @@ requests
 tqdm
 umap-learn
 emcee
+seaborn
+pytorch-lightning
+pyarrow

@@ -5,8 +5,8 @@ modalities:
   group: false
 data:
   precomputed:
-    out_dir: /home/rui/data/timeseries/aligned_leaves
-    manifest: /home/rui/data/timeseries/aligned_leaves/manifest_no_starembed_duplicates.txt
+    out_dir: <LOCAL_DATA_ROOT>/aligned_leaves
+    manifest: <LOCAL_DATA_ROOT>/aligned_leaves/manifest_no_starembed_duplicates.txt
     prefer_manifest_all: true
     allow_discovery_fallback: true
 dataloader:
@@ -125,7 +125,7 @@ probe:
   eval_max_batches: 0
   supervised: false
 training:
-  output_dir: /home/rui/code/algorithm_base/timeseries/clip_experiments/runs/EXP21_lejepa_mean_pooling_no_group
+  output_dir: <SUPPLEMENT_ROOT>/runs/EXP21_lejepa_mean_pooling_no_group
   seed: 1234
   max_steps: 10000
   log_every: 10

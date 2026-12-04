@@ -1,0 +1,50 @@
+{
+  "config": {
+    "seed": 1234,
+    "steps": 10000,
+    "micro_batch": 64,
+    "accumulation": 2,
+    "global_batch": 1024,
+    "workers": 8,
+    "length": 1000,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "log_every": 10,
+    "save_every": 100,
+    "manifest": "/home/rui/data/timeseries/aligned_leaves/manifest_no_starembed_duplicates.txt",
+    "architecture": "/home/rui/code/algorithm_base/timeseries/astroco/upstream/astro_model_arch/hyparams_astroco_s.yaml",
+    "output_dir": "/home/rui/code/algorithm_base/timeseries/astroco/runs/astroco_s_leaves_from_scratch_restart1",
+    "keep_recent_checkpoints": 3,
+    "keep_checkpoint_every": 1000,
+    "excluded_paths": "/home/rui/code/algorithm_base/timeseries/clip_experiments/results/reviewer2/astroco_s_leaves/data_audit/excluded_paths.txt",
+    "data_audit_summary": "/home/rui/code/algorithm_base/timeseries/clip_experiments/results/reviewer2/astroco_s_leaves/data_audit/summary.json"
+  },
+  "source_sha256": {
+    "train_leaves.py": "1470a17eb7c42c00b7558dc8e115d0f49c6dc8bff22e3a8b4ff755f604c28f90",
+    "leaves_model.py": "528960ce257e030dfb97ffbf139f9aeadbec59ca6af4601c78273aa51c0ec6e8",
+    "evaluate_leaves.py": "a33196964fa8bcefad805c9e1ef023742f1ede48278059b9cdcbc7a25a42f9bc",
+    "run_leaves_experiment.py": "3a96e6256de9927307ae45a9da268768ed3f75b01c39ac04449fe1c855e8d27b",
+    "audit_leaves.py": "a3f0ad074ec55df7323dde1f1af7550ac55a92fd20f8cb14cd37d57c0980fa0b",
+    "benchmark_starembed.py": "22e96f2c7b9780848b2cb179186cb1a77c80ad4a8831c81448ea1853e72b5b11",
+    "runtime/Astroco.py": "24a6bddc22b23cd280c5ab46c1127376ec8f0086a000b1335f4c475d2dbb8e7d",
+    "runtime/AstromerPosEmbedding.py": "9af536e15f2f436eb1c3d792b0d509a74cb0de648db79672a5f1691b6aa77c5e",
+    "upstream/astro_model_arch/hyparams_astroco_s.yaml": "c04b9fef8cc63d7287708623edd29b87ac05af9ba2014a4921b8b8e49d7e1a91"
+  },
+  "created_utc": "2026-10-26T07:09:41.935565+00:00",
+  "from_scratch": true,
+  "pretrained_checkpoint_used_for_initialization": false,
+  "published_encoder": "AstroCo-S 4 layers, 4 heads \u00d7 69 dimensions, convolution kernel 32",
+  "lr_choice": "Matched local LEAVES baseline lr, not tuned on StarEmbed",
+  "normalization": "Zero-mean time/magnitude, original errors; padding-aware attention/BatchNorm",
+  "downstream_lengths": [
+    200,
+    1000
+  ],
+  "head_seeds": [
+    42,
+    100,
+    200,
+    300,
+    400
+  ]
+}

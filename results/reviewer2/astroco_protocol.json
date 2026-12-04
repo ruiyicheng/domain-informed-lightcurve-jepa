@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-10-26T02:40:32.680847+00:00",
+  "seeds": [
+    42,
+    100,
+    200,
+    300,
+    400
+  ],
+  "mlp": {
+    "batch_size": 64,
+    "lr": 0.0001,
+    "dropout": 0.1
+  },
+  "rf": {
+    "max_depth": null,
+    "min_samples_split": 10,
+    "n_estimators": 100
+  },
+  "fixed_head_hyperparameters": true,
+  "checkpoints": "Released S/L, frozen; MACHO pretraining",
+  "windows": "Last up to 200 time-sorted observations, zero-mean time/magnitude; no padding",
+  "limitation": "Different pretraining data and length from EXP21; transfer comparison"
+}
