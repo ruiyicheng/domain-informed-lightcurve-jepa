@@ -1,15 +1,32 @@
 cff-version: 1.2.0
-title: "Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning with JEPA"
-message: "If you use this software, please cite the associated paper."
+title: Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning
+  with JEPA
+message: Please cite the accepted AAAI 2027 paper listed in preferred-citation when using this code or
+  its results.
 type: software
 authors:
+- family-names: Rui
+  given-names: Yicheng
+  affiliation: Shanghai Jiao Tong University
+  email: ruiyicheng@sjtu.edu.cn
+- family-names: Feng
+  given-names: Fabo
+  affiliation: Shanghai Jiao Tong University
+  email: ffeng@sjtu.edu.cn
+repository-code: https://github.com/ruiyicheng/domain-informed-lightcurve-jepa
+license: MIT
+url: https://arxiv.org/abs/2606.28446
+preferred-citation:
+  type: article
+  title: Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning
+    with JEPA
+  authors:
   - family-names: Rui
     given-names: Yicheng
-    affiliation: Shanghai Jiao Tong University
-    email: ruiyicheng@sjtu.edu.cn
   - family-names: Feng
     given-names: Fabo
-    affiliation: Shanghai Jiao Tong University
-    email: ffeng@sjtu.edu.cn
-repository-code: "https://github.com/ruiyicheng/domain-informed-lightcurve-jepa"
-license: MIT
+  year: 2026
+  doi: 10.48550/arXiv.2606.28446
+  url: https://arxiv.org/abs/2606.28446
+  notes: Accepted at AAAI 2027. Uses the accepted manuscript's revised title and author list; arXiv v1
+    displays earlier metadata.

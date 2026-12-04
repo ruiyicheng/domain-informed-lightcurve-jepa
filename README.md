@@ -1,5 +1,7 @@
 # Domain-Informed Light-Curve JEPA
 
+**Accepted at AAAI 2027.** Read the paper on [arXiv:2606.28446](https://arxiv.org/abs/2606.28446).
+
 Code, small data examples, and experimental results for **Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning with JEPA**.
 
 **Yicheng Rui and Fabo Feng**, Shanghai Jiao Tong University. Corresponding author: [Yicheng Rui](mailto:ruiyicheng@sjtu.edu.cn).
@@ -62,12 +64,22 @@ python code/verify_release.py
 
 ## Citation
 
+Please cite the paper when using this code or its results:
+
 ```bibtex
-@misc{rui_domain_informed_jepa,
-  title = {Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning with JEPA},
-  author = {Rui, Yicheng and Feng, Fabo},
-  howpublished = {\url{https://github.com/ruiyicheng/domain-informed-lightcurve-jepa}}
+@misc{rui2026domaininformed,
+  title         = {Domain-Informed Multi-View Self-Supervision for Astronomical Light-Curve Representation Learning with JEPA},
+  author        = {Rui, Yicheng and Feng, Fabo},
+  year          = {2026},
+  eprint        = {2606.28446},
+  archivePrefix = {arXiv},
+  primaryClass  = {astro-ph.IM},
+  doi           = {10.48550/arXiv.2606.28446},
+  url           = {https://arxiv.org/abs/2606.28446},
+  note          = {Accepted at AAAI 2027}
 }
 ```
 
-Publication identifiers can be added when available. See [CITATION.cff](CITATION.cff) for machine-readable authorship and [LICENSE](LICENSE) for the project license.
+This citation uses the accepted manuscript's revised title and author list. The currently available arXiv v1 displays the earlier title and author list. The year 2026 refers to the arXiv submission; the acceptance is for AAAI 2027.
+
+See [CITATION.cff](CITATION.cff) for the preferred paper citation and software authorship, and [LICENSE](LICENSE) for the project license.
